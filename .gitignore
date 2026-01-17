@@ -23,6 +23,6 @@ yarn-debug.log*
 yarn-error.log*
 
 # Large Media
-*.MOV
-*.mp4
-*.zip
+# *.MOV
+# *.mp4
+# *.zip
