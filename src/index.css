@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Palette: 
+           Background: Soft Off-White / Beige (#FFFBF5 -> 40 33% 98%)
+           Primary: Warm Orange (#E88D67 -> 18 70% 66%)
+           Secondary: Deep Green (#005C53 -> 174 100% 18%)
+           Text: Dark Gray (#2A2A2A -> 0 0% 16%)
+           Muted: Soft Gray (#E5E5E5 -> 0 0% 90%)
+           Joy Green: Mapped to Deep Green for consistency
+           Joy Orange: Mapped to Primary
+        */
+        
+        --background: 40 33% 98%; /* Soft off-white */
+        --foreground: 174 40% 15%; /* Deep green-black */
+
+        --card: 0 0% 100%;
+        --card-foreground: 174 40% 15%;
+
+        --popover: 0 0% 100%;
+        --popover-foreground: 174 40% 15%;
+
+        --primary: 18 80% 60%; /* Warm Orange */
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 174 60% 30%; /* Deep Green */
+        --secondary-foreground: 0 0% 100%;
+
+        --muted: 40 20% 92%;
+        --muted-foreground: 174 20% 40%;
+
+        --accent: 18 80% 90%; /* Light Orange Tint */
+        --accent-foreground: 18 80% 30%;
+
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 210 40% 98%;
+
+        --border: 174 20% 90%;
+        --input: 174 20% 90%;
+        --ring: 18 80% 60%;
+
+        --radius: 1rem; /* More rounded */
+
+        /* Custom Mappings */
+        --joy-green: 174 60% 30%; /* Deep Green */
+        --joy-orange: 18 80% 60%;
+        --joy-gold: 45 100% 50%;
+    }
+
+    /* Dark mode removed/reset to be same as light or specific dark palette if needed. 
+       For now, we enforce light theme vibe. */
+    .dark {
+        --background: 40 33% 98%;
+        --foreground: 174 40% 15%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
