@@ -3,6 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getEventById } from '@/data/mockEvents';
 import { Calendar, MapPin, Users, ArrowLeft, Image as ImageIcon } from 'lucide-react';
 
+import './PastEventDetails.css';
+
 const PastEventDetails = () => {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -21,51 +23,51 @@ const PastEventDetails = () => {
     }
 
     return (
-        <div className="min-h-screen bg-background font-sans flex flex-col lg:flex-row">
+        <div className="past-event-container">
 
             {/* --- LEFT VISUAL PANEL (FIXED/STICKY) --- */}
-            <div className="w-full lg:w-[50vw] h-[50vh] lg:h-screen lg:fixed lg:top-0 lg:left-0 relative overflow-hidden bg-muted group">
+            <div className="visual-panel">
                 <img
                     src={event.images[0]}
                     alt={event.title}
-                    className="w-full h-full object-cover transition-transform duration-1000 scale-105 group-hover:scale-100"
+                    className="visual-image"
                 />
 
                 {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="visual-overlay" />
 
                 {/* Back Button */}
                 <button
                     onClick={() => navigate('/')}
-                    className="absolute top-6 left-6 z-50 flex items-center gap-2 text-white/90 hover:text-white bg-black/20 hover:bg-black/40 backdrop-blur-md px-4 py-2 rounded-full font-bold text-sm transition-all shadow-sm"
+                    className="back-button"
                 >
                     <ArrowLeft className="w-4 h-4" /> Back to Events
                 </button>
 
                 {/* Mobile Title Overlay */}
-                <div className="absolute bottom-0 left-0 w-full p-8 z-20 lg:hidden">
-                    <h1 className="font-display text-4xl text-white mb-2 shadow-sm">
+                <div className="mobile-title-overlay">
+                    <h1 className="mobile-title">
                         {event.title}
                     </h1>
                 </div>
             </div>
 
             {/* --- RIGHT DATA PANEL (SCROLLABLE) --- */}
-            <div className="w-full lg:w-[50vw] lg:ml-[50vw] min-h-screen bg-background p-8 md:p-16 lg:p-24 space-y-16">
+            <div className="data-panel">
 
                 {/* Header (Desktop) */}
-                <header className="hidden lg:block space-y-6">
-                    <h1 className="font-display text-6xl text-foreground leading-tight">
+                <header className="desktop-header">
+                    <h1 className="event-title-desktop">
                         {event.title}
                     </h1>
 
-                    <div className="flex flex-wrap gap-6 text-muted-foreground font-medium">
-                        <div className="flex items-center gap-2">
-                            <Calendar className="w-5 h-5 text-primary" />
+                    <div className="meta-row">
+                        <div className="meta-item">
+                            <Calendar className="meta-icon" />
                             {new Date(event.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                         </div>
-                        <div className="flex items-center gap-2">
-                            <MapPin className="w-5 h-5 text-primary" />
+                        <div className="meta-item">
+                            <MapPin className="meta-icon" />
                             {event.location}
                         </div>
                     </div>
@@ -73,23 +75,23 @@ const PastEventDetails = () => {
 
                 {/* The Vibe / Description */}
                 <section>
-                    <div className="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                    <div className="vibe-tag">
                         The Vibe
                     </div>
-                    <blockquote className="text-2xl font-display text-foreground/80 leading-relaxed italic border-l-4 border-primary/30 pl-6">
+                    <blockquote className="vibe-quote">
                         "{event.description}"
                     </blockquote>
                 </section>
 
                 {/* About the Event */}
-                <section className="prose prose-lg text-muted-foreground">
-                    <h3 className="text-foreground font-display text-2xl mb-4">About the Event</h3>
+                <section className="text-prose">
+                    <h3 className="section-title">About the Event</h3>
                     <p>
                         {event.fullDescription || event.description}
                     </p>
                     {event.highlights && (
-                        <div className="mt-8 p-6 bg-secondary/30 rounded-3xl">
-                            <h4 className="text-foreground font-bold mb-2 flex items-center gap-2">
+                        <div className="highlights-box">
+                            <h4 className="highlights-title">
                                 <Users className="w-5 h-5 text-primary" />
                                 Community Highlights
                             </h4>
@@ -100,14 +102,14 @@ const PastEventDetails = () => {
 
                 {/* Stats Grid */}
                 <section>
-                    <div className="grid grid-cols-2 gap-8 border-t border-border pt-8">
+                    <div className="stats-grid">
                         <div>
-                            <span className="block text-muted-foreground text-xs font-bold uppercase tracking-wider mb-2">Total Attendees</span>
-                            <span className="text-3xl font-display font-bold text-foreground">{event.registered}</span>
+                            <span className="stat-label">Total Attendees</span>
+                            <span className="stat-value">{event.registered}</span>
                         </div>
                         <div>
-                            <span className="block text-muted-foreground text-xs font-bold uppercase tracking-wider mb-2">Moments Captured</span>
-                            <span className="text-3xl font-display font-bold text-foreground">{event.images?.length || 0}</span>
+                            <span className="stat-label">Moments Captured</span>
+                            <span className="stat-value">{event.images?.length || 0}</span>
                         </div>
                     </div>
                 </section>
@@ -115,19 +117,19 @@ const PastEventDetails = () => {
                 {/* Photo Gallery */}
                 {event.images && event.images.length > 0 && (
                     <section>
-                        <h3 className="text-foreground font-display text-2xl mb-6 flex items-center gap-2">
+                        <h3 className="gallery-section-title">
                             <ImageIcon className="w-6 h-6 text-primary" />
                             Photo Gallery
                         </h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="gallery-grid">
                             {event.images.map((img, index) => (
-                                <div key={index} className="group relative overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all cursor-pointer aspect-[4/3]">
+                                <div key={index} className="gallery-item">
                                     <img
                                         src={img}
                                         alt={`Gallery ${index + 1}`}
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                        className="gallery-img"
                                     />
-                                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
+                                    <div className="absolute inset-0 bg-black/0 hover:bg-black/10 transition-colors duration-300" />
                                 </div>
                             ))}
                         </div>
@@ -135,9 +137,9 @@ const PastEventDetails = () => {
                 )}
 
                 {/* Footer */}
-                <div className="mt-20 pt-12 border-t border-dashed border-border text-center">
+                <div className="footer">
                     <p className="text-muted-foreground text-sm font-medium">
-                        Looking for more? <span onClick={() => navigate('/')} className="text-primary font-bold cursor-pointer hover:underline">Browse upcoming events</span>
+                        Looking for more? <span onClick={() => navigate('/')} className="footer-link">Browse upcoming events</span>
                     </p>
                 </div>
 

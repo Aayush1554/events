@@ -2,6 +2,8 @@ import React from 'react';
 import { Calendar, Clock, MapPin, Ticket, ArrowRight, Star } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
+import './EventCard.css';
+
 const EventCard = ({ event }) => {
     const navigate = useNavigate();
     const spotsLeft = event.capacity - event.registered;
@@ -10,27 +12,27 @@ const EventCard = ({ event }) => {
     return (
         <div
             onClick={() => navigate(`/events/${event.id}`)}
-            className="group relative bg-card border border-border hover:border-primary/50 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col h-full rounded-3xl shadow-sm hover:shadow-xl hover:-translate-y-1"
+            className="event-card"
         >
             {/* Image Section */}
-            <div className="relative h-64 overflow-hidden">
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500 z-10" />
+            <div className="card-image-container">
+                <div className="card-overlay" />
                 <img
                     src={event.images[0]}
                     alt={event.title}
-                    className="w-full h-full object-cover grayscale-0 group-hover:scale-105 transition-transform duration-700"
+                    className="card-image"
                 />
 
                 {/* Badges */}
-                <div className="absolute top-4 left-4 z-20 flex gap-2">
-                    <div className="bg-white/90 backdrop-blur text-foreground px-3 py-1 text-xs font-bold rounded-full uppercase tracking-wider shadow-sm">
+                <div className="card-badges">
+                    <div className="badge">
                         {event.category || 'Event'}
                     </div>
                 </div>
 
                 {isCritical && (
-                    <div className="absolute top-4 right-4 z-20">
-                        <span className="bg-red-500 text-white px-3 py-1 text-xs font-bold rounded-full shadow-sm animate-pulse">
+                    <div className="critical-badge">
+                        <span className="badge-red">
                             Few Spots Left!
                         </span>
                     </div>
@@ -38,35 +40,35 @@ const EventCard = ({ event }) => {
             </div>
 
             {/* Content Section */}
-            <div className="p-6 flex flex-col flex-grow bg-white">
+            <div className="card-content">
                 {/* Header */}
                 <div className="mb-4">
-                    <h3 className="font-display text-2xl font-bold text-foreground mb-2 leading-tight group-hover:text-primary transition-colors">
+                    <h3 className="card-title">
                         {event.title}
                     </h3>
                 </div>
 
                 {/* Details */}
-                <div className="space-y-3 mb-6 flex-grow">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground font-medium">
-                        <Calendar className="w-4 h-4 text-primary" />
+                <div className="card-details">
+                    <div className="detail-row">
+                        <Calendar className="detail-icon" />
                         <span>{new Date(event.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} • {event.time}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground font-medium">
-                        <MapPin className="w-4 h-4 text-primary" />
+                    <div className="detail-row">
+                        <MapPin className="detail-icon" />
                         <span className="line-clamp-1">{event.location}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground font-medium">
-                        <Ticket className="w-4 h-4 text-primary" />
+                    <div className="detail-row">
+                        <Ticket className="detail-icon" />
                         <span>₹{event.price * 80}</span>
                     </div>
                 </div>
 
                 {/* Action */}
-                <div className="mt-auto pt-4 border-t border-border/50">
-                    <button className="w-full flex items-center justify-between text-primary font-bold text-sm tracking-widest uppercase group-hover:gap-4 transition-all">
+                <div className="card-action">
+                    <button className="action-button">
                         <span>Join Event</span>
-                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+                        <div className="arrow-circle">
                             <ArrowRight className="w-4 h-4" />
                         </div>
                     </button>
